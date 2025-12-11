@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Métricas de Calidad de Software</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Sistema de Automatización de Métricas</h1>
+            <p class="subtitle">Calidad de Software - ISO 9001, 29110, 25010, 9241</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" onclick="showTab('iso29110')">ISO 29110</button>
+            <button class="tab-button" onclick="showTab('iso9001')">ISO 9001</button>
+            <button class="tab-button" onclick="showTab('iso9241')">ISO 9241</button>
+            <button class="tab-button" onclick="showTab('fiabilidad')">Fiabilidad</button>
+            <button class="tab-button" onclick="showTab('eficiencia')">Eficiencia</button>
+            <button class="tab-button" onclick="showTab('seguridad')">Seguridad</button>
+            <button class="tab-button" onclick="showTab('mantenibilidad')">Mantenibilidad</button>
+            <button class="tab-button" onclick="showTab('portabilidad')">Portabilidad</button>
+            <button class="tab-button" onclick="showTab('resumen')">📊 Resumen General</button>
+        </nav>
+
+        <!-- ISO 29110 -->
+        <div id="iso29110" class="tab-content active">
+            <div class="card">
+                <h2>ISO 29110 - Índice de Cumplimiento de Procesos (ICP)</h2>
+                <p class="description">Mide el porcentaje de actividades planificadas que fueron completadas</p>
+                
+                <div class="form-group">
+                    <label>Actividades Realizadas:</label>
+                    <input type="number" id="icp_realizadas" min="0" placeholder="Ej: 13">
+                </div>
+                
+                <div class="form-group">
+                    <label>Actividades Planificadas:</label>
+                    <input type="number" id="icp_planificadas" min="1" placeholder="Ej: 15">
+                </div>
+                
+                <button onclick="calcularICP()" class="btn-primary">Calcular ICP</button>
+                
+                <div id="resultado_icp" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- ISO 9001 -->
+        <div id="iso9001" class="tab-content">
+            <div class="card">
+                <h2>ISO 9001 - Índice de No Conformidad (NC)</h2>
+                <p class="description">Mide el porcentaje de procesos auditados con no conformidades</p>
+                
+                <div class="form-group">
+                    <label>No Conformidades Encontradas:</label>
+                    <input type="number" id="nc_no_conformidades" min="0" placeholder="Ej: 1">
+                </div>
+                
+                <div class="form-group">
+                    <label>Total Procesos Auditados:</label>
+                    <input type="number" id="nc_total_procesos" min="1" placeholder="Ej: 4">
+                </div>
+                
+                <button onclick="calcularNC()" class="btn-primary">Calcular NC</button>
+                
+                <div id="resultado_nc" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- ISO 9241 -->
+        <div id="iso9241" class="tab-content">
+            <div class="card">
+                <h2>ISO 9241 - Usabilidad</h2>
+                
+                <h3>Eficiencia (Productividad)</h3>
+                <p class="description">Mide tareas completadas por unidad de tiempo</p>
+                
+                <div class="form-group">
+                    <label>Tareas Completadas:</label>
+                    <input type="number" id="ef_tareas" min="0" placeholder="Ej: 35">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tiempo Empleado (minutos):</label>
+                    <input type="number" id="ef_tiempo" min="0.1" step="0.1" placeholder="Ej: 20">
+                </div>
+                
+                <button onclick="calcularEficiencia()" class="btn-primary">Calcular Eficiencia</button>
+                
+                <div id="resultado_eficiencia" class="resultado"></div>
+                
+                <hr>
+                
+                <h3>Efectividad</h3>
+                <p class="description">Mide el porcentaje de tareas completadas correctamente</p>
+                
+                <div class="form-group">
+                    <label>Tareas Correctas:</label>
+                    <input type="number" id="ec_correctas" min="0" placeholder="Ej: 35">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tareas Totales:</label>
+                    <input type="number" id="ec_totales" min="1" placeholder="Ej: 40">
+                </div>
+                
+                <button onclick="calcularEfectividad()" class="btn-primary">Calcular Efectividad</button>
+                
+                <div id="resultado_efectividad" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- Fiabilidad -->
+        <div id="fiabilidad" class="tab-content">
+            <div class="card">
+                <h2>ISO 25010 - Fiabilidad (MTBF)</h2>
+                <p class="description">Tiempo Medio Entre Fallos - Mide la confiabilidad del sistema</p>
+                
+                <div class="form-group">
+                    <label>Tiempo Total de Operación (horas):</label>
+                    <input type="number" id="mtbf_tiempo" min="0" step="0.1" placeholder="Ej: 168">
+                </div>
+                
+                <div class="form-group">
+                    <label>Número de Fallos:</label>
+                    <input type="number" id="mtbf_fallos" min="0" placeholder="Ej: 8">
+                </div>
+                
+                <button onclick="calcularMTBF()" class="btn-primary">Calcular MTBF</button>
+                
+                <div id="resultado_mtbf" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- Eficiencia -->
+        <div id="eficiencia" class="tab-content">
+            <div class="card">
+                <h2>ISO 25010 - Eficiencia de Desempeño</h2>
+                
+                <h3>Tiempo Promedio de Respuesta (TPR)</h3>
+                <p class="description">Mide el rendimiento del sistema</p>
+                
+                <div class="form-group">
+                    <label>Suma de Tiempos de Respuesta (ms):</label>
+                    <input type="number" id="tpr_suma" min="0" step="0.01" placeholder="Ej: 5400">
+                </div>
+                
+                <div class="form-group">
+                    <label>Número de Solicitudes:</label>
+                    <input type="number" id="tpr_solicitudes" min="1" placeholder="Ej: 300">
+                </div>
+                
+                <button onclick="calcularTPR()" class="btn-primary">Calcular TPR</button>
+                
+                <div id="resultado_tpr" class="resultado"></div>
+                
+                <hr>
+                
+                <h3>Uso de Recursos</h3>
+                <p class="description">Mide el porcentaje de recursos utilizados (CPU, RAM, Disco)</p>
+                
+                <div class="form-group">
+                    <label>Recurso Utilizado (GB/GHz/%): </label>
+                    <input type="number" id="uso_utilizado" min="0" step="0.01" placeholder="Ej: 4.5">
+                </div>
+                
+                <div class="form-group">
+                    <label>Recurso Total (GB/GHz/%):</label>
+                    <input type="number" id="uso_total" min="0.01" step="0.01" placeholder="Ej: 8">
+                </div>
+                
+                <button onclick="calcularUso()" class="btn-primary">Calcular Uso</button>
+                
+                <div id="resultado_uso" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- Seguridad -->
+        <div id="seguridad" class="tab-content">
+            <div class="card">
+                <h2>ISO 25010 - Seguridad</h2>
+                <p class="description">Índice de Vulnerabilidad Crítica - Mide el riesgo de seguridad</p>
+                
+                <div class="form-group">
+                    <label>Vulnerabilidades Críticas:</label>
+                    <input type="number" id="vc_criticas" min="0" placeholder="Ej: 2">
+                </div>
+                
+                <div class="form-group">
+                    <label>Total de Vulnerabilidades:</label>
+                    <input type="number" id="vc_total" min="0" placeholder="Ej: 14">
+                </div>
+                
+                <button onclick="calcularVC()" class="btn-primary">Calcular VC</button>
+                
+                <div id="resultado_vc" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- Mantenibilidad -->
+        <div id="mantenibilidad" class="tab-content">
+            <div class="card">
+                <h2>ISO 25010 - Mantenibilidad</h2>
+                <p class="description">Complejidad Ciclomática - Mide la complejidad del código</p>
+                
+                <div class="form-group">
+                    <label>Número de Aristas (E):</label>
+                    <input type="number" id="cc_aristas" min="0" placeholder="Ej: 10">
+                    <small>Cantidad de conexiones en el grafo de flujo</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Número de Nodos (N):</label>
+                    <input type="number" id="cc_nodos" min="0" placeholder="Ej: 8">
+                    <small>Cantidad de puntos de decisión + inicio/fin</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Componentes Conectados (P):</label>
+                    <input type="number" id="cc_componentes" min="1" value="1" placeholder="Ej: 1">
+                    <small>Normalmente es 1 (un solo método/función)</small>
+                </div>
+                
+                <button onclick="calcularCC()" class="btn-primary">Calcular CC</button>
+                
+                <div id="resultado_cc" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- Portabilidad -->
+        <div id="portabilidad" class="tab-content">
+            <div class="card">
+                <h2>ISO 25010 - Portabilidad</h2>
+                <p class="description">Índice Multiplataforma - Mide la compatibilidad entre plataformas</p>
+                
+                <div class="form-group">
+                    <label>Plataformas Soportadas:</label>
+                    <input type="number" id="im_soportadas" min="0" placeholder="Ej: 3">
+                    <small>Chrome, Firefox, Edge = 3</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Plataformas Objetivo:</label>
+                    <input type="number" id="im_objetivo" min="1" placeholder="Ej: 4">
+                    <small>Chrome, Firefox, Edge, Safari = 4</small>
+                </div>
+                
+                <button onclick="calcularIM()" class="btn-primary">Calcular IM</button>
+                
+                <div id="resultado_im" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- Resumen General -->
+        <div id="resumen" class="tab-content">
+            <div class="card">
+                <h2>📊 Resumen General - Análisis Completo</h2>
+                <p class="description">Calcula todas las métricas ingresadas y visualiza un análisis ordenado por criticidad</p>
+                
+                <div class="resumen-info">
+                    <div class="info-box">
+                        <h3>💡 Instrucciones</h3>
+                        <p>Completa los campos en cada pestaña de métrica y luego haz clic en el botón de abajo para generar un análisis completo con todas las métricas ordenadas por nivel de criticidad.</p>
+                    </div>
+                    
+                    <button onclick="generarResumenGeneral()" class="btn-success">🔍 Generar Análisis Completo</button>
+                    
+                    <div id="resultado_resumen" class="resultado-resumen"></div>
+                    
+                    <div class="graficos-container" id="graficos_container" style="display: none;">
+                        <div class="grafico-principal">
+                            <h3>📊 Estado General del Proyecto</h3>
+                            <canvas id="chart_estado_general"></canvas>
+                        </div>
+                        <div class="graficos-grid">
+                            <div class="grafico-box">
+                                <h4>📈 Distribución por Criticidad</h4>
+                                <canvas id="chart_criticidad"></canvas>
+                            </div>
+                            <div class="grafico-box">
+                                <h4>🎯 Comparación de Métricas</h4>
+                                <canvas id="chart_radar"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Sistema desarrollado según normas ISO 9001, 29110, 25010 y 9241</p>
+            <p>© 2025 - Sistema de Automatización de Métricas de Calidad</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
