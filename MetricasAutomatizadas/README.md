@@ -1,6 +1,6 @@
 # 📊 Sistema de Automatización de Métricas de Calidad de Software
 
-Sistema completo para automatizar el cálculo de métricas de calidad de software según las normas **ISO 9001**, **ISO 29110**, **ISO 25010** e **ISO 9241**.
+Sistema completo para automatizar el cálculo de métricas de calidad de software según las normas **ISO 9001**, **ISO 29110**, **ISO 25010**, **ISO 25022** e **ISO 9241**.
 
 ## 🎯 Características
 
@@ -55,6 +55,69 @@ Sistema completo para automatizar el cálculo de métricas de calidad de softwar
 - **IM (Índice Multiplataforma)**
   - Fórmula: `IM = (Plataformas Soportadas / Plataformas Objetivo) × 100`
   - Evalúa la compatibilidad entre plataformas
+
+#### 5️⃣ **ISO 25022 - Calidad en Uso (Quality-in-Use)**
+
+##### Efectividad en Uso
+- **TC (Completitud de Tarea)**
+  - Fórmula: `TC = (Tareas Completadas / Tareas Intentadas) × 100`
+  - Mide el porcentaje de tareas que los usuarios logran completar
+
+- **TE (Efectividad de Tarea)**
+  - Fórmula: `TE = (Objetivos Alcanzados / Objetivos Totales) × 100`
+  - Mide qué tan bien los usuarios logran sus objetivos
+
+- **FE (Frecuencia de Errores)**
+  - Fórmula: `FE = (Errores de Usuario / Total de Interacciones) × 100`
+  - Mide el porcentaje de errores cometidos durante el uso
+
+##### Eficiencia en Uso
+- **TT (Tiempo de Tarea)**
+  - Fórmula: `TT = (Tiempo Promedio de Tarea / Tiempo Objetivo) × 100`
+  - Mide si los usuarios completan tareas en el tiempo esperado
+
+- **ET (Eficiencia de Tarea)**
+  - Fórmula: `ET = Tareas Completadas / Tiempo Total (horas)`
+  - Mide la productividad del usuario
+
+- **PE (Productividad Económica)**
+  - Fórmula: `PE = (Valor Producido / Costo de Operación) × 100`
+  - Mide el retorno económico del uso del sistema
+
+##### Satisfacción
+- **ES (Escala de Satisfacción)**
+  - Fórmula: `ES = (Puntuación de Satisfacción / Puntuación Máxima) × 100`
+  - Mide el nivel de satisfacción del usuario (encuestas)
+
+- **UD (Uso Discrecional)**
+  - Fórmula: `UD = (Usuarios que Continúan Usando / Usuarios Totales) × 100`
+  - Mide la tasa de retención de usuarios
+
+- **AG (Agradabilidad)**
+  - Fórmula: `AG = (Valoraciones Positivas / Valoraciones Totales) × 100`
+  - Mide qué tan agradable es el sistema para los usuarios
+
+##### Ausencia de Riesgo
+- **RSS (Riesgo de Salud y Seguridad)**
+  - Fórmula: `RSS = (Incidentes de Salud / Total Usuarios) × 1000`
+  - Mide incidentes de salud por cada 1000 usuarios
+
+- **MRE (Mitigación de Riesgo Económico)**
+  - Fórmula: `MRE = (Pérdidas Evitadas / Pérdidas Potenciales) × 100`
+  - Mide qué tan bien el sistema previene pérdidas económicas
+
+- **RA (Riesgo Ambiental)**
+  - Fórmula: `RA = (Impacto Ambiental / Impacto Máximo Permitido) × 100`
+  - Mide el impacto ambiental del sistema
+
+##### Cobertura de Contexto
+- **CC (Completitud de Contexto)**
+  - Fórmula: `CC = (Contextos Soportados / Contextos Identificados) × 100`
+  - Mide en cuántos contextos diferentes el sistema puede usarse
+
+- **FL (Flexibilidad)**
+  - Fórmula: `FL = (Configuraciones Posibles / Configuraciones Requeridas) × 100`
+  - Mide la capacidad del sistema para adaptarse a diferentes necesidades
 
 ## 🚀 Instalación y Uso
 
@@ -200,6 +263,7 @@ Content-Type: application/json
 
 ### Métricas Disponibles
 
+#### ISO 29110, 9001, 9241, 25010
 | Métrica | Código | Parámetros |
 |---------|--------|------------|
 | ICP | `icp` | `actividades_realizadas`, `actividades_planificadas` |
@@ -212,6 +276,29 @@ Content-Type: application/json
 | VC | `vc` | `vulnerabilidades_criticas`, `total_vulnerabilidades` |
 | CC | `cc` | `aristas`, `nodos`, `componentes` (opcional) |
 | IM | `im` | `plataformas_soportadas`, `plataformas_objetivo` |
+
+#### ISO 25022 - Quality-in-Use
+| Métrica | Código | Parámetros |
+|---------|--------|------------|
+| **Efectividad en Uso** |
+| Completitud de Tarea | `tc` | `tareas_completadas`, `tareas_intentadas` |
+| Efectividad de Tarea | `te` | `objetivos_alcanzados`, `objetivos_totales` |
+| Frecuencia de Errores | `fe` | `errores_usuario`, `total_interacciones` |
+| **Eficiencia en Uso** |
+| Tiempo de Tarea | `tt` | `tiempo_promedio_tarea`, `tiempo_objetivo` |
+| Eficiencia de Tarea | `et` | `tareas_completadas`, `tiempo_total` |
+| Productividad Económica | `pe` | `valor_producido`, `costo_operacion` |
+| **Satisfacción** |
+| Escala de Satisfacción | `es` | `puntuacion_satisfaccion`, `puntuacion_maxima` |
+| Uso Discrecional | `ud` | `usuarios_continuos`, `usuarios_totales` |
+| Agradabilidad | `ag` | `valoraciones_positivas`, `valoraciones_totales` |
+| **Ausencia de Riesgo** |
+| Riesgo Salud/Seguridad | `rss` | `incidentes_salud`, `total_usuarios` |
+| Mitigación Riesgo Económico | `mre` | `perdidas_evitadas`, `perdidas_potenciales` |
+| Riesgo Ambiental | `ra` | `impacto_ambiental`, `impacto_maximo` |
+| **Cobertura de Contexto** |
+| Completitud de Contexto | `cc_ctx` | `contextos_soportados`, `contextos_identificados` |
+| Flexibilidad | `fl` | `configuraciones_posibles`, `configuraciones_requeridas` |
 
 ## 💡 Ejemplo de Uso con curl
 
@@ -226,6 +313,7 @@ curl -X POST http://127.0.0.1:5000/calcular `
 - **ISO/IEC 9001:2015** - Sistemas de gestión de la calidad
 - **ISO/IEC 29110** - Ingeniería de software para organizaciones muy pequeñas (VSE)
 - **ISO/IEC 25010:2011** - Requisitos y evaluación de calidad de productos de software (SQuaRE)
+- **ISO/IEC 25022:2016** - Medición de la calidad en uso (Quality-in-Use Measurement)
 - **ISO 9241-11:2018** - Ergonomía de la interacción humano-sistema: Usabilidad
 
 ## 🛠️ Tecnologías Utilizadas

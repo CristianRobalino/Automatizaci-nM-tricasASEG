@@ -1,29 +1,69 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Métricas de Calidad de Software</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>📊 Sistema de Automatización de Métricas</h1>
-            <p class="subtitle">Calidad de Software - ISO 9001, 29110, 25010, 9241</p>
+            <div class="header-decoration"></div>
+            <h1><i class="fas fa-chart-line"></i> Sistema de Automatización de Métricas</h1>
+            <p class="subtitle">Calidad de Software - ISO 9001, 29110, 25010, 25022, 9241</p>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>25+ Métricas</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>Cálculo Automático</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>5 ISO Standards</span>
+                </div>
+            </div>
         </header>
 
         <nav class="tabs">
-            <button class="tab-button active" onclick="showTab('iso29110')">ISO 29110</button>
-            <button class="tab-button" onclick="showTab('iso9001')">ISO 9001</button>
-            <button class="tab-button" onclick="showTab('iso9241')">ISO 9241</button>
-            <button class="tab-button" onclick="showTab('fiabilidad')">Fiabilidad</button>
-            <button class="tab-button" onclick="showTab('eficiencia')">Eficiencia</button>
-            <button class="tab-button" onclick="showTab('seguridad')">Seguridad</button>
-            <button class="tab-button" onclick="showTab('mantenibilidad')">Mantenibilidad</button>
-            <button class="tab-button" onclick="showTab('portabilidad')">Portabilidad</button>
-            <button class="tab-button" onclick="showTab('resumen')">📊 Resumen General</button>
+            <button class="tab-button active" onclick="showTab('iso29110', this)">
+                <i class="fas fa-clipboard-list"></i>
+                <span>ISO 29110</span>
+                <small>Procesos</small>
+            </button>
+            <button class="tab-button" onclick="showTab('iso9001', this)">
+                <i class="fas fa-check-double"></i>
+                <span>ISO 9001</span>
+                <small>Calidad</small>
+            </button>
+            <button class="tab-button" onclick="showTab('iso9241', this)">
+                <i class="fas fa-users"></i>
+                <span>ISO 9241</span>
+                <small>Usabilidad</small>
+            </button>
+            <button class="tab-button" onclick="showTab('iso25010', this)">
+                <i class="fas fa-cogs"></i>
+                <span>ISO 25010</span>
+                <small>Producto</small>
+            </button>
+            <button class="tab-button" onclick="showTab('iso25022', this)">
+                <i class="fas fa-star"></i>
+                <span>ISO 25022</span>
+                <small>Calidad en Uso</small>
+            </button>
+            <button class="tab-button" onclick="showTab('resumen', this)">
+                <i class="fas fa-chart-pie"></i>
+                <span>Resumen</span>
+                <small>General</small>
+            </button>
         </nav>
 
         <!-- ISO 29110 -->
@@ -113,11 +153,18 @@
             </div>
         </div>
 
-        <!-- Fiabilidad -->
-        <div id="fiabilidad" class="tab-content">
+        <!-- ISO 25010 - Calidad de Producto (UNIFICADA) -->
+        <div id="iso25010" class="tab-content">
             <div class="card">
-                <h2>ISO 25010 - Fiabilidad (MTBF)</h2>
-                <p class="description">Tiempo Medio Entre Fallos - Mide la confiabilidad del sistema</p>
+                <h2>🔧 ISO 25010 - Calidad de Producto de Software</h2>
+                <p class="description">Todas las métricas de calidad del producto según ISO 25010</p>
+                
+                <!-- FIABILIDAD -->
+                <h3 style="color: #0ea5e9; margin-top: 30px;">⚡ Fiabilidad</h3>
+                <hr style="border-color: #0ea5e9;">
+                
+                <h4>MTBF - Tiempo Medio Entre Fallos</h4>
+                <p class="description">Mide la confiabilidad del sistema</p>
                 
                 <div class="form-group">
                     <label>Tiempo Total de Operación (horas):</label>
@@ -132,15 +179,12 @@
                 <button onclick="calcularMTBF()" class="btn-primary">Calcular MTBF</button>
                 
                 <div id="resultado_mtbf" class="resultado"></div>
-            </div>
-        </div>
-
-        <!-- Eficiencia -->
-        <div id="eficiencia" class="tab-content">
-            <div class="card">
-                <h2>ISO 25010 - Eficiencia de Desempeño</h2>
                 
-                <h3>Tiempo Promedio de Respuesta (TPR)</h3>
+                <!-- EFICIENCIA DE DESEMPEÑO -->
+                <h3 style="color: #10b981; margin-top: 40px;">🚀 Eficiencia de Desempeño</h3>
+                <hr style="border-color: #10b981;">
+                
+                <h4>TPR - Tiempo Promedio de Respuesta</h4>
                 <p class="description">Mide el rendimiento del sistema</p>
                 
                 <div class="form-group">
@@ -159,7 +203,7 @@
                 
                 <hr>
                 
-                <h3>Uso de Recursos</h3>
+                <h4>Uso de Recursos</h4>
                 <p class="description">Mide el porcentaje de recursos utilizados (CPU, RAM, Disco)</p>
                 
                 <div class="form-group">
@@ -175,14 +219,13 @@
                 <button onclick="calcularUso()" class="btn-primary">Calcular Uso</button>
                 
                 <div id="resultado_uso" class="resultado"></div>
-            </div>
-        </div>
-
-        <!-- Seguridad -->
-        <div id="seguridad" class="tab-content">
-            <div class="card">
-                <h2>ISO 25010 - Seguridad</h2>
-                <p class="description">Índice de Vulnerabilidad Crítica - Mide el riesgo de seguridad</p>
+                
+                <!-- SEGURIDAD -->
+                <h3 style="color: #ef4444; margin-top: 40px;">🔒 Seguridad</h3>
+                <hr style="border-color: #ef4444;">
+                
+                <h4>VC - Índice de Vulnerabilidad Crítica</h4>
+                <p class="description">Mide el riesgo de seguridad</p>
                 
                 <div class="form-group">
                     <label>Vulnerabilidades Críticas:</label>
@@ -197,14 +240,13 @@
                 <button onclick="calcularVC()" class="btn-primary">Calcular VC</button>
                 
                 <div id="resultado_vc" class="resultado"></div>
-            </div>
-        </div>
-
-        <!-- Mantenibilidad -->
-        <div id="mantenibilidad" class="tab-content">
-            <div class="card">
-                <h2>ISO 25010 - Mantenibilidad</h2>
-                <p class="description">Complejidad Ciclomática - Mide la complejidad del código</p>
+                
+                <!-- MANTENIBILIDAD -->
+                <h3 style="color: #8b5cf6; margin-top: 40px;">🛠️ Mantenibilidad</h3>
+                <hr style="border-color: #8b5cf6;">
+                
+                <h4>CC - Complejidad Ciclomática</h4>
+                <p class="description">Mide la complejidad del código</p>
                 
                 <div class="form-group">
                     <label>Número de Aristas (E):</label>
@@ -227,14 +269,13 @@
                 <button onclick="calcularCC()" class="btn-primary">Calcular CC</button>
                 
                 <div id="resultado_cc" class="resultado"></div>
-            </div>
-        </div>
-
-        <!-- Portabilidad -->
-        <div id="portabilidad" class="tab-content">
-            <div class="card">
-                <h2>ISO 25010 - Portabilidad</h2>
-                <p class="description">Índice Multiplataforma - Mide la compatibilidad entre plataformas</p>
+                
+                <!-- PORTABILIDAD -->
+                <h3 style="color: #f59e0b; margin-top: 40px;">🌍 Portabilidad</h3>
+                <hr style="border-color: #f59e0b;">
+                
+                <h4>IM - Índice Multiplataforma</h4>
+                <p class="description">Mide la compatibilidad entre plataformas</p>
                 
                 <div class="form-group">
                     <label>Plataformas Soportadas:</label>
@@ -251,6 +292,296 @@
                 <button onclick="calcularIM()" class="btn-primary">Calcular IM</button>
                 
                 <div id="resultado_im" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- ISO 25022 - Calidad en Uso (UNIFICADA) -->
+        <div id="iso25022" class="tab-content">
+            <div class="card">
+                <h2>⭐ ISO 25022 - Calidad en Uso (Quality-in-Use)</h2>
+                <p class="description">Métricas que evalúan la calidad desde la perspectiva del usuario final</p>
+                
+                <!-- EFECTIVIDAD EN USO -->
+                <h3 style="color: #0ea5e9; margin-top: 30px;">📊 Efectividad en Uso</h3>
+                <hr style="border-color: #0ea5e9;">
+                
+                <h4>TC - Completitud de Tarea</h4>
+                <p class="description">Porcentaje de tareas que los usuarios logran completar</p>
+                
+                <div class="form-group">
+                    <label>Tareas Completadas:</label>
+                    <input type="number" id="tc_completadas" min="0" placeholder="Ej: 47">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tareas Intentadas:</label>
+                    <input type="number" id="tc_intentadas" min="1" placeholder="Ej: 50">
+                </div>
+                
+                <button onclick="calcularTC()" class="btn-primary">Calcular TC</button>
+                
+                <div id="resultado_tc" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>TE - Efectividad de Tarea</h4>
+                <p class="description">Mide qué tan bien los usuarios logran sus objetivos</p>
+                
+                <div class="form-group">
+                    <label>Objetivos Alcanzados:</label>
+                    <input type="number" id="te_alcanzados" min="0" placeholder="Ej: 18">
+                </div>
+                
+                <div class="form-group">
+                    <label>Objetivos Totales:</label>
+                    <input type="number" id="te_totales" min="1" placeholder="Ej: 20">
+                </div>
+                
+                <button onclick="calcularTE()" class="btn-primary">Calcular TE</button>
+                
+                <div id="resultado_te" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>FE - Frecuencia de Errores</h4>
+                <p class="description">Porcentaje de errores cometidos durante el uso</p>
+                
+                <div class="form-group">
+                    <label>Errores de Usuario:</label>
+                    <input type="number" id="fe_errores" min="0" placeholder="Ej: 5">
+                </div>
+                
+                <div class="form-group">
+                    <label>Total de Interacciones:</label>
+                    <input type="number" id="fe_interacciones" min="1" placeholder="Ej: 200">
+                </div>
+                
+                <button onclick="calcularFE()" class="btn-primary">Calcular FE</button>
+                
+                <div id="resultado_fe" class="resultado"></div>
+                
+                <!-- EFICIENCIA EN USO -->
+                <h3 style="color: #10b981; margin-top: 40px;">⚡ Eficiencia en Uso</h3>
+                <hr style="border-color: #10b981;">
+                
+                <h4>TT - Tiempo de Tarea</h4>
+                <p class="description">Compara el tiempo real vs el tiempo objetivo</p>
+                
+                <div class="form-group">
+                    <label>Tiempo Promedio de Tarea (minutos):</label>
+                    <input type="number" id="tt_promedio" min="0" step="0.1" placeholder="Ej: 4.5">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tiempo Objetivo (minutos):</label>
+                    <input type="number" id="tt_objetivo" min="0.1" step="0.1" placeholder="Ej: 5">
+                </div>
+                
+                <button onclick="calcularTT()" class="btn-primary">Calcular TT</button>
+                
+                <div id="resultado_tt" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>ET - Eficiencia de Tarea</h4>
+                <p class="description">Tareas completadas por unidad de tiempo</p>
+                
+                <div class="form-group">
+                    <label>Tareas Completadas:</label>
+                    <input type="number" id="et_completadas" min="0" placeholder="Ej: 80">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tiempo Total (horas):</label>
+                    <input type="number" id="et_tiempo" min="0.1" step="0.1" placeholder="Ej: 8">
+                </div>
+                
+                <button onclick="calcularET()" class="btn-primary">Calcular ET</button>
+                
+                <div id="resultado_et" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>PE - Productividad Económica</h4>
+                <p class="description">Retorno económico del uso del sistema</p>
+                
+                <div class="form-group">
+                    <label>Valor Producido ($):</label>
+                    <input type="number" id="pe_valor" min="0" step="0.01" placeholder="Ej: 15000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Costo de Operación ($):</label>
+                    <input type="number" id="pe_costo" min="0.01" step="0.01" placeholder="Ej: 8000">
+                </div>
+                
+                <button onclick="calcularPE()" class="btn-primary">Calcular PE</button>
+                
+                <div id="resultado_pe" class="resultado"></div>
+                
+                <!-- SATISFACCIÓN -->
+                <h3 style="color: #f59e0b; margin-top: 40px;">😊 Satisfacción</h3>
+                <hr style="border-color: #f59e0b;">
+                
+                <h4>ES - Escala de Satisfacción</h4>
+                <p class="description">Nivel de satisfacción basado en encuestas</p>
+                
+                <div class="form-group">
+                    <label>Puntuación de Satisfacción:</label>
+                    <input type="number" id="es_puntuacion" min="0" step="0.1" placeholder="Ej: 4.2">
+                    <small>De una encuesta tipo Likert (1-5)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Puntuación Máxima:</label>
+                    <input type="number" id="es_maxima" min="1" step="0.1" placeholder="Ej: 5">
+                </div>
+                
+                <button onclick="calcularES()" class="btn-primary">Calcular ES</button>
+                
+                <div id="resultado_es" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>UD - Uso Discrecional</h4>
+                <p class="description">Tasa de retención de usuarios</p>
+                
+                <div class="form-group">
+                    <label>Usuarios que Continúan Usando:</label>
+                    <input type="number" id="ud_continuos" min="0" placeholder="Ej: 850">
+                </div>
+                
+                <div class="form-group">
+                    <label>Usuarios Totales:</label>
+                    <input type="number" id="ud_totales" min="1" placeholder="Ej: 1000">
+                </div>
+                
+                <button onclick="calcularUD()" class="btn-primary">Calcular UD</button>
+                
+                <div id="resultado_ud" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>AG - Agradabilidad</h4>
+                <p class="description">Qué tan agradable es el sistema para los usuarios</p>
+                
+                <div class="form-group">
+                    <label>Valoraciones Positivas:</label>
+                    <input type="number" id="ag_positivas" min="0" placeholder="Ej: 275">
+                    <small>Likes, 4-5 estrellas, etc.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Valoraciones Totales:</label>
+                    <input type="number" id="ag_totales" min="1" placeholder="Ej: 300">
+                </div>
+                
+                <button onclick="calcularAG()" class="btn-primary">Calcular AG</button>
+                
+                <div id="resultado_ag" class="resultado"></div>
+                
+                <!-- AUSENCIA DE RIESGO -->
+                <h3 style="color: #ef4444; margin-top: 40px;">🛡️ Ausencia de Riesgo</h3>
+                <hr style="border-color: #ef4444;">
+                
+                <h4>RSS - Riesgo de Salud y Seguridad</h4>
+                <p class="description">Incidentes de salud por cada 1000 usuarios</p>
+                
+                <div class="form-group">
+                    <label>Incidentes de Salud:</label>
+                    <input type="number" id="rss_incidentes" min="0" placeholder="Ej: 0">
+                    <small>Fatiga visual, lesiones por uso, etc.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Total de Usuarios:</label>
+                    <input type="number" id="rss_usuarios" min="1" placeholder="Ej: 1000">
+                </div>
+                
+                <button onclick="calcularRSS()" class="btn-primary">Calcular RSS</button>
+                
+                <div id="resultado_rss" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>MRE - Mitigación de Riesgo Económico</h4>
+                <p class="description">Qué tan bien el sistema previene pérdidas económicas</p>
+                
+                <div class="form-group">
+                    <label>Pérdidas Evitadas ($):</label>
+                    <input type="number" id="mre_evitadas" min="0" step="0.01" placeholder="Ej: 45000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Pérdidas Potenciales ($):</label>
+                    <input type="number" id="mre_potenciales" min="0.01" step="0.01" placeholder="Ej: 50000">
+                </div>
+                
+                <button onclick="calcularMRE()" class="btn-primary">Calcular MRE</button>
+                
+                <div id="resultado_mre" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>RA - Riesgo Ambiental</h4>
+                <p class="description">Impacto ambiental del sistema</p>
+                
+                <div class="form-group">
+                    <label>Impacto Ambiental (kWh/CO2):</label>
+                    <input type="number" id="ra_impacto" min="0" step="0.01" placeholder="Ej: 150">
+                    <small>Consumo energético, emisiones, etc.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Impacto Máximo Permitido:</label>
+                    <input type="number" id="ra_maximo" min="0.01" step="0.01" placeholder="Ej: 500">
+                </div>
+                
+                <button onclick="calcularRA()" class="btn-primary">Calcular RA</button>
+                
+                <div id="resultado_ra" class="resultado"></div>
+                
+                <!-- COBERTURA DE CONTEXTO -->
+                <h3 style="color: #8b5cf6; margin-top: 40px;">🌐 Cobertura de Contexto</h3>
+                <hr style="border-color: #8b5cf6;">
+                
+                <h4>CC - Completitud de Contexto</h4>
+                <p class="description">En cuántos contextos diferentes el sistema puede usarse</p>
+                
+                <div class="form-group">
+                    <label>Contextos Soportados:</label>
+                    <input type="number" id="cc_soportados" min="0" placeholder="Ej: 7">
+                    <small>Escritorio, móvil, tablet, offline, online, etc.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Contextos Identificados:</label>
+                    <input type="number" id="cc_identificados" min="1" placeholder="Ej: 8">
+                </div>
+                
+                <button onclick="calcularCCContexto()" class="btn-primary">Calcular CC</button>
+                
+                <div id="resultado_cc_ctx" class="resultado"></div>
+                
+                <hr>
+                
+                <h4>FL - Flexibilidad</h4>
+                <p class="description">Capacidad del sistema para adaptarse a diferentes necesidades</p>
+                
+                <div class="form-group">
+                    <label>Configuraciones Posibles:</label>
+                    <input type="number" id="fl_posibles" min="0" placeholder="Ej: 15">
+                    <small>Temas, idiomas, layouts, preferencias, etc.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Configuraciones Requeridas:</label>
+                    <input type="number" id="fl_requeridas" min="1" placeholder="Ej: 10">
+                </div>
+                
+                <button onclick="calcularFL()" class="btn-primary">Calcular FL</button>
+                
+                <div id="resultado_fl" class="resultado"></div>
             </div>
         </div>
 
@@ -291,8 +622,8 @@
         </div>
 
         <footer>
-            <p>Sistema desarrollado según normas ISO 9001, 29110, 25010 y 9241</p>
-            <p>© 2025 - Sistema de Automatización de Métricas de Calidad</p>
+            <p>Sistema desarrollado según normas ISO 9001, 29110, 25010, 25022 y 9241</p>
+            <p>© 2026 - Sistema de Automatización de Métricas de Calidad</p>
         </footer>
     </div>
 

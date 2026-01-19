@@ -32,14 +32,30 @@ Ve a: http://127.0.0.1:5000
 
 ### Ejemplo: MTBF (Fiabilidad)
 
-1. Ve a la pestaña **"Fiabilidad"**
+1. Ve a la pestaña **"ISO 25010"** → Sección **"Fiabilidad"**
 2. Ingresa:
    - Tiempo Total de Operación: `168` (horas de una semana)
    - Número de Fallos: `8` (errores detectados)
-3. Haz clic en **"Calcular MTBF"**
+3. **¡El resultado aparece automáticamente!** No necesitas hacer clic en ningún botón
 4. Resultado: **21 horas** - Tu sistema falla en promedio cada 21 horas
+5. Verás un **semáforo de colores** indicando el estado:
+   - 🟢 **Verde** = Excelente
+   - 🔵 **Azul** = Aceptable
+   - 🟡 **Amarillo** = Requiere Atención
+   - 🔴 **Rojo** = Crítico
 
-## 📊 Todas las Métricas Disponibles
+## 🎨 Interpretación de Colores (Sistema de Semáforo)
+
+- 🟢 **Verde (Excelente)** = Sistema funcionando perfectamente, sin problemas
+- 🔵 **Azul (Aceptable)** = Bueno, funcionando dentro de parámetros normales
+- 🟡 **Amarillo (Requiere Atención)** = Necesita mejoras o planificación
+- 🔴 **Rojo (Crítico)** = Crítico, requiere atención inmediata
+
+Cada resultado incluye:
+- **Badge semáforo** en la esquina superior derecha
+- **Barra lateral animada** con el color del estado
+- **Degradado de fondo** que indica visualmente la criticidad
+- **Animaciones** que alertan sobre estados críticos
 
 ### ISO 29110 - Procesos
 ✅ **ICP** - ¿Cumpliste tu plan de trabajo?
@@ -59,6 +75,31 @@ Ve a: http://127.0.0.1:5000
 ✅ **CC** - ¿Qué tan complejo es el código?
 ✅ **IM** - ¿En cuántas plataformas funciona?
 
+### ISO 25022 - Calidad en Uso (Quality-in-Use) ✨ NUEVO
+📊 **Efectividad en Uso:**
+✅ **TC** - Completitud de Tarea - ¿Cuántos usuarios completan las tareas?
+✅ **TE** - Efectividad de Tarea - ¿Logran sus objetivos?
+✅ **FE** - Frecuencia de Errores - ¿Cuántos errores cometen?
+
+⚡ **Eficiencia en Uso:**
+✅ **TT** - Tiempo de Tarea - ¿Lo hacen en el tiempo esperado?
+✅ **ET** - Eficiencia de Tarea - ¿Cuántas tareas por hora?
+✅ **PE** - Productividad Económica - ¿Cuál es el ROI del sistema?
+
+😊 **Satisfacción:**
+✅ **ES** - Escala de Satisfacción - ¿Qué tan satisfechos están?
+✅ **UD** - Uso Discrecional - ¿Cuántos siguen usando el sistema?
+✅ **AG** - Agradabilidad - ¿Les gusta el sistema?
+
+🛡️ **Ausencia de Riesgo:**
+✅ **RSS** - Riesgo de Salud y Seguridad - ¿Causa problemas de salud?
+✅ **MRE** - Mitigación de Riesgo Económico - ¿Previene pérdidas?
+✅ **RA** - Riesgo Ambiental - ¿Cuál es su impacto ambiental?
+
+🌐 **Cobertura de Contexto:**
+✅ **CC** - Completitud de Contexto - ¿En cuántos contextos funciona?
+✅ **FL** - Flexibilidad - ¿Qué tan adaptable es?
+
 ## 🎨 Interpretación de Colores
 
 - 🟢 **Verde** = Excelente, sin problemas
@@ -68,10 +109,19 @@ Ve a: http://127.0.0.1:5000
 
 ## 💡 Consejos
 
-1. **Usa el Caso SIGB** para ver un ejemplo completo
-2. **Calcula métricas individualmente** para entender cada fórmula
-3. **Guarda tus resultados** tomando capturas de pantalla
-4. **Compara a lo largo del tiempo** para ver mejoras
+1. **Cálculo Automático** - Solo empieza a escribir los valores y los resultados aparecen automáticamente (espera 0.5 segundos después de dejar de escribir)
+2. **Semáforo Visual** - Observa los colores para identificar rápidamente las métricas que requieren atención
+3. **Usa el Resumen General** - Ve a la pestaña "Resumen" para ver todas tus métricas organizadas por criticidad
+4. **Guarda tus resultados** - Toma capturas de pantalla de los resultados con el semáforo de colores
+5. **Compara a lo largo del tiempo** - Registra los cambios en las métricas para ver mejoras
+
+## 🎨 Características Nuevas
+
+- ⚡ **Cálculo Automático**: No necesitas hacer clic en botones, todo se calcula mientras escribes
+- 🚦 **Sistema de Semáforo**: Colores visuales indican el estado de cada métrica
+- ✨ **Animaciones Suaves**: Experiencia de usuario moderna y profesional
+- 📊 **Resumen Inteligente**: Métricas ordenadas por criticidad automáticamente
+- 🎯 **Iconos Profesionales**: Interfaz moderna con Font Awesome
 
 ## ❓ Problemas Comunes
 
